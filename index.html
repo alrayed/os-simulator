@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OS Simulator — Operating System Algorithm Simulator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="logo"><span class="logo-mark">◈</span><div><strong>OS Simulator</strong><small>Operating System Project</small></div></div>
+    <nav class="topnav">
+      <a href="index.html">Home</a><a href="cpu.html">CPU Scheduling</a><a href="memory.html">Memory</a><a href="page.html">Page Replacement</a><a href="disk.html">Disk</a><a href="banker.html">Deadlock</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <span class="pill">Operating System Project &nbsp;•&nbsp; Interactive Lab</span>
+    <h1>Operating System<br>Algorithm Simulator</h1>
+    <p class="lede">Interactive visualization and simulation of CPU Scheduling, Memory Allocation, Page Replacement, Disk Scheduling and Deadlock Avoidance algorithms.</p>
+    <div class="stats">
+      <div class="stat"><b>18</b><span>Total Algorithms</span></div>
+      <div class="stat"><b>100%</b><span>Interactive</span></div>
+      <div class="stat"><b class="live-dot">● Live</b><span>Visualization</span></div>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-green" href="cpu.html">Start Simulating ↓</a>
+      <button class="btn btn-outline" type="button" onclick="location.href='cpu.html'">Open CPU Scheduling</button>
+    </div>
+  </section>
+  <section id="modules">
+    <h2>Available Modules</h2>
+    <p class="sub">Pick a module — each one opens on its own dedicated page, with its own inputs, chart and results.</p>
+    <div class="cards">
+      <article class="card">
+        <div class="card-ico cpu-ico">⏱</div><h3>CPU Scheduling</h3>
+        <p>Simulate various CPU scheduling algorithms and compare their performance.</p>
+        <div class="chips"><span>FCFS</span><span>SJF</span><span>SRTF</span><span>Priority</span><span>Round Robin</span></div>
+        <a class="linkbtn" href="cpu.html">Open Module →</a>
+      </article>
+      <article class="card">
+        <div class="card-ico mem-ico">▦</div><h3>Memory Allocation</h3>
+        <p>Visualize contiguous memory allocation strategies.</p>
+        <div class="chips"><span>First Fit</span><span>Best Fit</span><span>Worst Fit</span></div>
+        <a class="linkbtn" href="memory.html">Open Module →</a>
+      </article>
+      <article class="card">
+        <div class="card-ico page-ico">⇄</div><h3>Page Replacement</h3>
+        <p>Analyze page faults and frame replacement behavior.</p>
+        <div class="chips"><span>FIFO</span><span>LRU</span><span>Optimal</span></div>
+        <a class="linkbtn" href="page.html">Open Module →</a>
+      </article>
+      <article class="card">
+        <div class="card-ico disk-ico">◎</div><h3>Disk Scheduling</h3>
+        <p>Compare seek time optimization algorithms.</p>
+        <div class="chips"><span>FCFS</span><span>SSTF</span><span>SCAN</span><span>C-SCAN</span><span>LOOK</span><span>C-LOOK</span></div>
+        <a class="linkbtn" href="disk.html">Open Module →</a>
+      </article>
+      <article class="card">
+        <div class="card-ico bank-ico">⚿</div><h3>Deadlock Avoidance</h3>
+        <p>Detect safe states and safe sequences using Banker’s Algorithm.</p>
+        <div class="chips"><span>Banker’s Algorithm</span></div>
+        <a class="linkbtn" href="banker.html">Open Module →</a>
+      </article>
+    </div>
+  </section>
+  <footer><p>OS Simulator • HTML + CSS + JS only — no frameworks, no build step. Open <code>index.html</code> in a browser, or host the whole folder as a static site.</p></footer>
+</main>
+</body>
+</html>

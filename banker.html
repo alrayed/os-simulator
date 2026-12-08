@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deadlock Avoidance — OS Simulator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="logo"><a href="index.html" style="text-decoration:none;color:inherit;display:flex;gap:10px;align-items:center"><span class="logo-mark">◈</span><span><strong>OS Simulator</strong><br><small>Operating System Project</small></span></a></div>
+    <nav class="topnav">
+      <a href="index.html">Home</a><a href="cpu.html">CPU Scheduling</a> <a href="memory.html">Memory Allocation</a> <a href="page.html">Page Replacement</a> <a href="disk.html">Disk Scheduling</a> <a href="banker.html">Deadlock Avoidance</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <p style="margin:18px 0 0"><a href="index.html">← All modules</a></p>
+  <section class="workspace" style="margin-top:14px">
+    <div class="ws-head">
+      <div><h2>Deadlock Avoidance</h2><p class="sub">Banker’s Algorithm — safety check and resource-request test. All inputs are filled with random values when the page opens. Type your own values, then press Run.</p></div>
+      <div class="anim-controls">
+        <button id="pauseBtn" class="btn btn-blue" type="button">⏸ Pause</button>
+        <button id="restartBtn" class="btn btn-outline" type="button">↺ Restart</button>
+        <button id="skipBtn" class="btn btn-outline" type="button">⏭ Skip to End</button>
+        <label class="speed">Speed
+          <select id="speedSel"><option value="700">Very slow</option><option value="400" selected>Slow</option><option value="200">Normal</option><option value="80">Fast</option></select>
+        </label>
+      </div>
+    </div>
+      <div class="grid2">
+        <div class="box"><h3>Inputs — 5 processes × 3 resources (A, B, C)</h3>
+          <label class="field">Available<input id="bankAvail" value="3, 3, 2"></label>
+          <label class="field">Allocation (one row per process)<textarea id="bankAlloc" rows="5">0, 1, 0
+2, 0, 0
+3, 0, 2
+2, 1, 1
+0, 0, 2</textarea></label>
+          <label class="field">Maximum (one row per process)<textarea id="bankMax" rows="5">7, 5, 3
+3, 2, 2
+9, 0, 2
+2, 2, 2
+4, 3, 3</textarea></label>
+          <div class="rowbtns"><button class="btn btn-outline" type="button" onclick="randomizeBanker()">Randomize</button><button class="btn btn-outline" type="button" onclick="clearBanker()">Clear</button></div>
+          <button class="btn btn-green btn-big" type="button" onclick="runBanker()">▶ Check Safety</button>
+          <h3 style="margin-top:18px">Resource Request</h3>
+          <div class="req-row"><label>Process <select id="reqProc"><option>P0</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select></label>
+          <label>Request <input id="reqVec" value="1, 0, 2" size="8"></label>
+          <button class="btn btn-blue" type="button" onclick="runRequest()">Test Request</button></div>
+          <p class="hint">Classic example above is safe: P1 → P3 → P4 → P0 → P2.</p>
+        </div>
+        <div class="box"><h3>Result <span class="step-label" id="bankStep"></span></h3>
+          <div id="bankChart"><div class="empty">Press Check Safety to see the Need matrix and the safe sequence, step by step.</div></div>
+          <div id="bankResults"></div>
+        </div>
+      </div>
+  </section>
+  <footer><p>OS Simulator • HTML + CSS + JS only — no frameworks. <a href="index.html">Back to home</a></p></footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

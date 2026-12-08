@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page Replacement — OS Simulator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="logo"><a href="index.html" style="text-decoration:none;color:inherit;display:flex;gap:10px;align-items:center"><span class="logo-mark">◈</span><span><strong>OS Simulator</strong><br><small>Operating System Project</small></span></a></div>
+    <nav class="topnav">
+      <a href="index.html">Home</a><a href="cpu.html">CPU Scheduling</a> <a href="memory.html">Memory Allocation</a> <a href="page.html">Page Replacement</a> <a href="disk.html">Disk Scheduling</a> <a href="banker.html">Deadlock Avoidance</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <p style="margin:18px 0 0"><a href="index.html">← All modules</a></p>
+  <section class="workspace" style="margin-top:14px">
+    <div class="ws-head">
+      <div><h2>Page Replacement</h2><p class="sub">FIFO, LRU and Optimal — step through each page reference. All inputs are filled with random values when the page opens. Type your own values, then press Run.</p></div>
+      <div class="anim-controls">
+        <button id="pauseBtn" class="btn btn-blue" type="button">⏸ Pause</button>
+        <button id="restartBtn" class="btn btn-outline" type="button">↺ Restart</button>
+        <button id="skipBtn" class="btn btn-outline" type="button">⏭ Skip to End</button>
+        <label class="speed">Speed
+          <select id="speedSel"><option value="700">Very slow</option><option value="400" selected>Slow</option><option value="200">Normal</option><option value="80">Fast</option></select>
+        </label>
+      </div>
+    </div>
+      <div class="algo-row" id="pageAlgos">
+        <button class="algo active" data-algo="FIFO" type="button">FIFO</button>
+        <button class="algo" data-algo="LRU" type="button">LRU</button>
+        <button class="algo" data-algo="Optimal" type="button">Optimal</button>
+      </div>
+      <div class="grid2">
+        <div class="box"><h3>Inputs</h3>
+          <label class="field">Reference string (comma separated)<input id="pageRef" value="7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1"></label>
+          <label class="field">Number of frames<input type="number" id="pageFrames" value="3" min="1" max="7"></label>
+          <div class="rowbtns"><button class="btn btn-outline" type="button" onclick="randomizePage()">Randomize</button><button class="btn btn-outline" type="button" onclick="clearPage()">Clear</button></div>
+          <button class="btn btn-green btn-big" type="button" onclick="runPage()">▶ Run Simulation</button>
+          <p class="hint">Classic example: 3 frames, FIFO = 15 faults, LRU = 12, Optimal = 9.</p>
+        </div>
+        <div class="box"><h3>Frames — Step by Step <span class="step-label" id="pageStep"></span></h3>
+          <div id="pageChart"><div class="empty">Press Run to step through each page reference.</div></div>
+          <div id="pageResults"></div>
+        </div>
+      </div>
+  </section>
+  <footer><p>OS Simulator • HTML + CSS + JS only — no frameworks. <a href="index.html">Back to home</a></p></footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

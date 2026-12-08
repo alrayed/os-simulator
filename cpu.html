@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPU Scheduling — OS Simulator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="logo"><a href="index.html" style="text-decoration:none;color:inherit;display:flex;gap:10px;align-items:center"><span class="logo-mark">◈</span><span><strong>OS Simulator</strong><br><small>Operating System Project</small></span></a></div>
+    <nav class="topnav">
+      <a href="index.html">Home</a><a href="cpu.html">CPU Scheduling</a> <a href="memory.html">Memory Allocation</a> <a href="page.html">Page Replacement</a> <a href="disk.html">Disk Scheduling</a> <a href="banker.html">Deadlock Avoidance</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <p style="margin:18px 0 0"><a href="index.html">← All modules</a></p>
+  <section class="workspace" style="margin-top:14px">
+    <div class="ws-head">
+      <div><h2>CPU Scheduling</h2><p class="sub">FCFS, SJF, SRTF, Priority and Round Robin — animated Gantt chart that sweeps left to right. All inputs are filled with random values when the page opens. Type your own values, then press Run.</p></div>
+      <div class="anim-controls">
+        <button id="pauseBtn" class="btn btn-blue" type="button">⏸ Pause</button>
+        <button id="restartBtn" class="btn btn-outline" type="button">↺ Restart</button>
+        <button id="skipBtn" class="btn btn-outline" type="button">⏭ Skip to End</button>
+        <label class="speed">Speed
+          <select id="speedSel"><option value="700">Very slow</option><option value="400" selected>Slow</option><option value="200">Normal</option><option value="80">Fast</option></select>
+        </label>
+      </div>
+    </div>
+      <div class="algo-row" id="cpuAlgos">
+        <button class="algo active" data-algo="FCFS" type="button">FCFS</button>
+        <button class="algo" data-algo="SJF" type="button">SJF</button>
+        <button class="algo" data-algo="SRTF" type="button">SRTF</button>
+        <button class="algo" data-algo="Priority" type="button">Priority</button>
+        <button class="algo" data-algo="RR" type="button">Round Robin</button>
+        <label class="inline"><input type="checkbox" id="cpuPreempt"> Preemptive (Priority / SJF)</label>
+        <label class="inline">Quantum <input type="number" id="cpuQuantum" value="2" min="1" max="10"></label>
+      </div>
+      <div class="grid2">
+        <div class="box">
+          <h3>Processes — Arrival / Burst / Priority</h3>
+          <table class="tbl" id="cpuTable"><thead><tr><th>Process</th><th>Arrival</th><th>Burst</th><th>Priority</th><th></th></tr></thead><tbody></tbody></table>
+          <div class="rowbtns"><button class="btn btn-outline" type="button" onclick="addCpuRow()">+ Add Process</button>
+          <button class="btn btn-outline" type="button" onclick="randomizeCpu()">Randomize</button>
+          <button class="btn btn-outline" type="button" onclick="clearCpu()">Clear</button></div>
+          <button class="btn btn-green btn-big" type="button" onclick="runCpu()">▶ Run Simulation</button>
+          <p class="hint">Textbook check: P1(0,5) P2(1,3) P3(2,8) with RR q=2 gives P1 0–2, P2 2–4, P3 4–6, P1 6–8, P2 8–9, P3 9–11, P1 11–12, P3 12–16 (the last two P3 quanta merge into one bar).</p>
+        </div>
+        <div class="box">
+          <h3>Gantt Chart <span class="step-label" id="cpuStep"></span></h3>
+          <div class="gantt-now" id="cpuNow">Press Run — the bar will sweep left to right.</div>
+          <div class="gantt-wrap">
+            <div class="gantt" id="cpuGantt"><div class="empty">Press Run to see the animated Gantt chart.</div></div>
+            <div class="playhead" id="cpuPlayhead" hidden></div>
+          </div>
+          <div class="timeline" id="cpuTimeline"></div>
+          <div id="cpuResults"></div>
+        </div>
+      </div>
+      <div class="box" id="compare">
+        <h3>Compare — Same Input, Every Algorithm</h3>
+        <p class="sub">Average waiting time for each CPU algorithm on the current processes.</p>
+        <button class="btn btn-blue" type="button" onclick="compareCpu()">Compare All</button>
+        <div id="compareResults"></div>
+      </div>
+  </section>
+  <footer><p>OS Simulator • HTML + CSS + JS only — no frameworks. <a href="index.html">Back to home</a></p></footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

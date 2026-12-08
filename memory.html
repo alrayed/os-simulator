@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory Allocation — OS Simulator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="logo"><a href="index.html" style="text-decoration:none;color:inherit;display:flex;gap:10px;align-items:center"><span class="logo-mark">◈</span><span><strong>OS Simulator</strong><br><small>Operating System Project</small></span></a></div>
+    <nav class="topnav">
+      <a href="index.html">Home</a><a href="cpu.html">CPU Scheduling</a> <a href="memory.html">Memory Allocation</a> <a href="page.html">Page Replacement</a> <a href="disk.html">Disk Scheduling</a> <a href="banker.html">Deadlock Avoidance</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <p style="margin:18px 0 0"><a href="index.html">← All modules</a></p>
+  <section class="workspace" style="margin-top:14px">
+    <div class="ws-head">
+      <div><h2>Memory Allocation</h2><p class="sub">First Fit, Best Fit and Worst Fit — watch memory blocks fill up. All inputs are filled with random values when the page opens. Type your own values, then press Run.</p></div>
+      <div class="anim-controls">
+        <button id="pauseBtn" class="btn btn-blue" type="button">⏸ Pause</button>
+        <button id="restartBtn" class="btn btn-outline" type="button">↺ Restart</button>
+        <button id="skipBtn" class="btn btn-outline" type="button">⏭ Skip to End</button>
+        <label class="speed">Speed
+          <select id="speedSel"><option value="700">Very slow</option><option value="400" selected>Slow</option><option value="200">Normal</option><option value="80">Fast</option></select>
+        </label>
+      </div>
+    </div>
+      <div class="algo-row" id="memAlgos">
+        <button class="algo active" data-algo="First Fit" type="button">First Fit</button>
+        <button class="algo" data-algo="Best Fit" type="button">Best Fit</button>
+        <button class="algo" data-algo="Worst Fit" type="button">Worst Fit</button>
+      </div>
+      <div class="grid2">
+        <div class="box"><h3>Inputs</h3>
+          <label class="field">Memory blocks (KB, comma separated)<input id="memBlocks" value="100, 500, 200, 300, 600"></label>
+          <label class="field">Process sizes (KB, comma separated)<input id="memProcs" value="212, 417, 112, 426"></label>
+          <div class="rowbtns"><button class="btn btn-outline" type="button" onclick="randomizeMemory()">Randomize</button><button class="btn btn-outline" type="button" onclick="clearMemory()">Clear</button></div>
+          <button class="btn btn-green btn-big" type="button" onclick="runMemory()">▶ Run Simulation</button>
+          <p class="hint">Classic example above: First Fit allocates 212→500, 417→600, 112→200, 426→ not allocated.</p>
+        </div>
+        <div class="box"><h3>Memory Map <span class="step-label" id="memStep"></span></h3>
+          <div id="memChart"><div class="empty">Press Run to see blocks fill up step by step.</div></div>
+          <div id="memResults"></div>
+        </div>
+      </div>
+  </section>
+  <footer><p>OS Simulator • HTML + CSS + JS only — no frameworks. <a href="index.html">Back to home</a></p></footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
