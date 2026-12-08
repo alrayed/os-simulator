@@ -4,8 +4,6 @@ Interactive visualization and simulation of operating system algorithms — CPU 
 
 **Live demo (GitHub Pages):** https://alrayed.github.io/os-simulator/
 
-**Also hosted on Muse:** https://muse.ai/s/os-simulator-xkx076f6pxn1xfxw/rkbmVdshsU2jw1fkJutmq671dl0FrmUhzeWSCZtGd-s
-
 ## Pages
 
 The site is a multi-page static site. The home page shows only the hero and the module cards — clicking a card opens that module on its own dedicated page.
