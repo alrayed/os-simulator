@@ -40,10 +40,12 @@
           <label class="field">Process sizes (KB, comma separated)<input id="memProcs" value="212, 417, 112, 426"></label>
           <div class="rowbtns"><button class="btn btn-outline" type="button" onclick="randomizeMemory()">Randomize</button><button class="btn btn-outline" type="button" onclick="clearMemory()">Clear</button></div>
           <button class="btn btn-green btn-big" type="button" onclick="runMemory()">▶ Run Simulation</button>
-          <p class="hint">Classic example above: First Fit allocates 212→500, 417→600, 112→200, 426→ not allocated.</p>
+          <p class="hint">Classic example above: First Fit splits holes — 212→Block 2 (288 free left), 417→Block 5 (183 free left), 112→Block 2 again (176 free left), 426→ not allocated.</p>
         </div>
         <div class="box"><h3>Memory Map <span class="step-label" id="memStep"></span></h3>
+          <div class="mem-chips" id="memChips"></div>
           <div id="memChart"><div class="empty">Press Run to see blocks fill up step by step.</div></div>
+          <div class="mem-caption" id="memCaption"></div>
           <div id="memResults"></div>
         </div>
       </div>

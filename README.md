@@ -28,7 +28,7 @@ The site is a multi-page static site. The home page shows only the hero and the 
 - **Animation controls** — Pause, Restart, Skip to End, and speed (Very slow / Slow / Normal / Fast, Slow by default) on every module page.
 - **Random inputs on open** — every module is filled with random values when its page opens. Type your own values, or use Randomize / Clear.
 - **Compare All** — on the CPU page, compare average waiting / turnaround time for every CPU algorithm on the same input.
-- **Memory Allocation** uses the classic textbook model: one process per block. A block is occupied once allocated.
+- **Memory Allocation** splits holes like the reference site: a process takes the left part of a hole and the remainder stays as a smaller free hole that later processes can use. Each block is drawn as its own bar, its width proportional to its size, with hatched occupied segments filling left to right and the free remainder on the right.
 - **Disk Scheduling** — a checkbox controls whether the return jump is counted in the total seek for C-SCAN / C-LOOK.
 
 ## Run locally
@@ -47,7 +47,7 @@ These are verified against the classic examples:
 - **Round Robin**, P1(0,5) P2(1,3) P3(2,8), quantum 2 — P1 0–2, P2 2–4, P3 4–6, P1 6–8, P2 8–9, P3 9–11, P1 11–12, P3 12–16
 - **Disk Scheduling**, requests `98, 183, 37, 122, 14, 124, 65, 67`, head 53 — FCFS total seek 640, SSTF 236, LOOK 299
 - **Page Replacement**, reference `7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1`, 3 frames — FIFO 15 faults, LRU 12, Optimal 9
-- **Memory Allocation**, blocks `100, 500, 200, 300, 600`, processes `212, 417, 112, 426` — First Fit: 212→Block 2, 417→Block 5, 112→Block 3, 426 not allocated
+- **Memory Allocation**, blocks `100, 500, 200, 300, 600`, processes `212, 417, 112, 426` — First Fit: 212→Block 2 (288 KB left), 417→Block 5 (183 KB left), 112→Block 2 again (176 KB left), 426 not allocated
 - **Banker's Algorithm**, Available `3, 3, 2` with the classic Allocation / Maximum tables — safe, sequence P1 → P3 → P4 → P0 → P2
 
 ## Project structure

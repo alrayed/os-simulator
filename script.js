@@ -206,26 +206,63 @@ function clearMemory(){ $('#memBlocks').value=''; $('#memProcs').value=''; }
 function runMemory(){
   const blocks=parseNums($('#memBlocks').value), procs=parseNums($('#memProcs').value);
   if(!blocks.length||!procs.length) return alert('Enter blocks and process sizes.');
-  const free=[...blocks], alloc=procs.map(()=>-1);
+  // Reference model: a hole is split — a process takes the left part, the
+  // remainder stays as a smaller free hole and later processes can use it.
+  const free=[...blocks], alloc=procs.map(()=>-1), before=procs.map(()=>0), after=procs.map(()=>0);
   const steps=procs.map((sz,pi)=>{
     let bi=-1;
     if(memAlgo==='First Fit') bi=free.findIndex(f=>f>=sz);
     else if(memAlgo==='Best Fit'){ let best=Infinity; free.forEach((f,i)=>{ if(f>=sz&&f<best){best=f;bi=i;} }); }
     else { let worst=-1; free.forEach((f,i)=>{ if(f>=sz&&f>worst){worst=f;bi=i;} }); }
-    // Classic textbook model: one process per block — a block is occupied once allocated.
-    if(bi>=0){ free[bi]=0; alloc[pi]=bi; }
-    return {pi,sz,bi,free:[...free],alloc:[...alloc]};
+    before[pi]=bi>=0?free[bi]:0;
+    if(bi>=0){ free[bi]-=sz; alloc[pi]=bi; after[pi]=free[bi]; }
+    return {pi,sz,bi,free:[...free],alloc:[...alloc],before:[...before],after:[...after]};
   });
-  const chart=$('#memChart');
+  const chart=$('#memChart'), chips=$('#memChips'), cap=$('#memCaption');
+  const reason=(s)=>{
+    if(s.bi<0) return 'could not be placed in any block';
+    const hole=s.before[s.pi];
+    if(memAlgo==='First Fit') return `Block ${s.bi+1} is the first hole that fits (${hole} KB).`;
+    if(memAlgo==='Best Fit') return `Block ${s.bi+1} is the tightest fit (${hole} KB, ${hole-s.sz} KB left over).`;
+    return `Block ${s.bi+1} is the largest hole (${hole} KB).`;
+  };
   startAnim(steps,(i,s)=>{
-    chart.innerHTML=blocks.map((b,bi)=>{
-      const usedBy=s.alloc.map((a,pi)=>a===bi?`P${pi+1} (${procs[pi]} KB)`:'').filter(Boolean).join(', ');
-      const used=blocks[bi]-s.free[bi];
-      return `<div class="mem-block" style="background:${used?colorFor(bi):'#fff'}33;border-color:#111">Block ${bi+1} — ${b} KB<small>${used?`Occupied by ${usedBy} • Free ${s.free[bi]} KB`:'Free — empty'}</small></div>`;
+    // Process chips above the bars
+    chips.innerHTML=procs.map((sz,pi)=>{
+      const placed=i>=pi&&s.alloc[pi]>=0, unplaced=i>=pi&&s.alloc[pi]<0;
+      return `<span class="mem-chip pat${pi%5}${i===pi?' active':''}${unplaced?' unplaced':''}">P${pi+1} ${sz} KB</span>`;
     }).join('');
-    if(i===steps.length-1){
-      $('#memResults').innerHTML=`<table class="tbl" style="margin-top:10px"><thead><tr><th>Process</th><th>Size</th><th>Allocated Block</th></tr></thead><tbody>${procs.map((sz,pi)=>`<tr><td><b>P${pi+1}</b></td><td>${sz} KB</td><td>${alloc[pi]>=0?'Block '+(alloc[pi]+1):'<span class="badge badge-fault">Not Allocated</span>'}</td></tr>`).join('')}</tbody></table>`;
-    }
+    // One bar per block; bar width is proportional to block size, placed
+    // segments append left to right, free stays on the right
+    const maxB=Math.max(...blocks);
+    chart.innerHTML=blocks.map((b,bi)=>{
+      const segs=[];
+      procs.forEach((sz,pi)=>{ if(pi<=i&&s.alloc[pi]===bi) segs.push({pi,sz}); });
+      const used=segs.reduce((t,x)=>t+x.sz,0), rem=b-used;
+      const segHtml=segs.map(x=>`<span class="mem-seg pat${x.pi%5}" style="width:${(x.sz/b*100).toFixed(2)}%">P${x.pi+1} ${x.sz}</span>`).join('');
+      const freeHtml=rem>0?`<span class="mem-free" style="width:${(rem/b*100).toFixed(2)}%">${rem} free</span>`:'';
+      const isTarget=s.bi===bi;
+      return `<div class="mem-bar-row"><div class="mem-bar-label"><b>Block ${bi+1}</b>${b} KB</div><div class="mem-track"><div class="mem-bar${isTarget?' target':''}${segs.length?'':' untouched'}" style="width:${(b/maxB*100).toFixed(1)}%">${segHtml}${freeHtml}</div></div></div>`;
+    }).join('');
+    // Same input, every algorithm — compare table
+    const cmp=['First Fit','Best Fit','Worst Fit'].map(a=>{
+      const f=[...blocks]; let placed=0;
+      procs.forEach(sz=>{ let bi=-1;
+        if(a==='First Fit') bi=f.findIndex(x=>x>=sz);
+        else if(a==='Best Fit'){ let best=Infinity; f.forEach((x,j)=>{ if(x>=sz&&x<best){best=x;bi=j;} }); }
+        else { let worst=-1; f.forEach((x,j)=>{ if(x>=sz&&x>worst){worst=x;bi=j;} }); }
+        if(bi>=0){ f[bi]-=sz; placed++; } });
+      return {a,placed,free:f.reduce((t,x)=>t+x,0),largest:Math.max(...f)};
+    });
+    cap.innerHTML=s.bi>=0
+      ? `<b>step ${i+1}/${steps.length}</b> &nbsp; P${s.pi+1} (${s.sz} KB) → Block ${s.bi+1}. ${reason(s)}`
+      : `<b>step ${i+1}/${steps.length}</b> &nbsp; P${s.pi+1} (${s.sz} KB) ${reason(s)}.`;
+    const placed=s.alloc.slice(0,i+1).filter(a=>a>=0).length;
+    const totalFree=s.free.reduce((t,f)=>t+f,0), largest=Math.max(...s.free);
+    $('#memResults').innerHTML=`<div class="metric"><div>Placed<b>${placed} / ${procs.length}</b></div><div>Free memory<b>${totalFree} KB</b></div><div>Largest free hole<b>${largest} KB</b></div></div>
+    <table class="tbl" style="margin-top:10px"><thead><tr><th>Process</th><th>Size</th><th>Block</th><th>Hole before</th><th>Hole after</th></tr></thead><tbody>${procs.map((sz,pi)=>pi<=i?`<tr><td><b>P${pi+1}</b></td><td>${sz} KB</td><td>${s.alloc[pi]>=0?'Block '+(s.alloc[pi]+1):'—'}</td><td>${s.alloc[pi]>=0?s.before[pi]+' KB':'—'}</td><td>${s.alloc[pi]>=0?s.after[pi]+' KB':'—'}</td></tr>`:`<tr><td><b>P${pi+1}</b></td><td>${sz} KB</td><td colspan="3">—</td></tr>`).join('')}</tbody></table>
+    <p class="sub" style="margin-top:14px">Same input, every algorithm</p>
+    <table class="tbl"><thead><tr><th>Algorithm</th><th>Processes placed</th><th>Free after</th><th>Largest hole after</th></tr></thead><tbody>${cmp.map(c=>`<tr${c.a===memAlgo?' class="cur"':''}><td><b>${c.a}</b></td><td>${c.placed} of ${procs.length}</td><td>${c.free} KB</td><td>${c.largest} KB</td></tr>`).join('')}</tbody></table>`;
   },$('#memStep'));
 }
 
